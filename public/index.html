@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris, a color picker that looks back</title>
+<meta name="description" content="A color picker shaped like an eye. The iris sets hue and chroma, the pupil sets light.">
+<meta name="theme-color" content="#ff85b8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff85b8'/%3E%3Ccircle cx='16' cy='16' r='7'/%3E%3Ccircle cx='12.5' cy='12' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+  <section class="eye" aria-label="Eye">
+    <div class="eye-stage" id="stage">
+      <canvas id="iris" aria-hidden="true"></canvas>
+      <div id="markers" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Color values and controls">
+    <header>
+      <h1>Iris</h1>
+      <p>Drag the iris for hue and chroma. Drag the pupil for light.</p>
+    </header>
+
+    <div class="chart">
+      <div class="line line-hex">
+        <input id="hex" aria-label="Hex color" spellcheck="false" autocomplete="off" maxlength="7">
+        <button data-copy="hex" aria-label="Copy hex">Copy</button>
+      </div>
+      <div class="line line-rgb"><output id="rgb"></output><button data-copy="rgb" aria-label="Copy RGB">Copy</button></div>
+      <div class="line line-hsl"><output id="hsl"></output><button data-copy="hsl" aria-label="Copy HSL">Copy</button></div>
+      <div class="line line-oklch"><output id="oklch"></output><button data-copy="oklch" aria-label="Copy OKLCH">Copy</button></div>
+      <p class="contrast" id="contrast"></p>
+    </div>
+
+    <div class="sliders">
+      <label for="h">Hue</label><input type="range" id="h" min="0" max="360" step="1">
+      <label for="s">Chroma</label><input type="range" id="s" min="0" max="100" step="1">
+      <label for="l">Light</label><input type="range" id="l" min="0" max="100" step="1">
+    </div>
+
+    <div class="companions">
+      <fieldset id="harmony">
+        <legend class="sr">Matching colors</legend>
+        <label><input type="radio" name="harmony" value="complement" checked><span>Complement</span></label>
+        <label><input type="radio" name="harmony" value="analogous"><span>Analogous</span></label>
+        <label><input type="radio" name="harmony" value="triad"><span>Triad</span></label>
+      </fieldset>
+      <div class="swatches" id="swatches"></div>
+    </div>
+
+    <div class="actions">
+      <button id="blink">Blink for a new color</button>
+      <button id="dropper" hidden>Pick from screen</button>
+      <button id="css">Copy palette as CSS</button>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+  </section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>

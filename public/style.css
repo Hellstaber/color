@@ -1,0 +1,145 @@
+/* --color is the picked color, --ink is black or white, whichever reads better on it. */
+:root { --color: #ff85b8; --ink: #000; --paper: #fff; }
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100dvh;
+  background: var(--color);
+  color: var(--ink);
+  font: 400 16px/1.45 Lexend, "Avenir Next", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 5fr) 7fr;
+  gap: clamp(24px, 4vw, 72px);
+  min-height: 100dvh;
+  padding: clamp(20px, 3.4vh, 40px) clamp(20px, 3.4vw, 56px);
+}
+
+/* Eye */
+.eye {
+  order: 2;
+  position: sticky;
+  top: clamp(20px, 3.4vh, 40px);
+  height: calc(100dvh - 2 * clamp(20px, 3.4vh, 40px));
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.eye-stage { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; }
+#iris { display: block; width: 100%; height: 100%; border-radius: 50%; touch-action: none; cursor: crosshair; }
+#iris.on-pupil { cursor: grab; }
+#iris.dragging-pupil { cursor: grabbing; }
+#iris.no-webgl { background: radial-gradient(#000 30%, #888 31%, transparent 70%), conic-gradient(from 90deg, #f58, #a6f, #29f, #0b9, #8b0, #fa0, #f58); }
+
+#markers { position: absolute; inset: 0; pointer-events: none; transition: opacity .12s; }
+#markers.hidden { opacity: 0; }
+.marker {
+  position: absolute;
+  width: 24px; height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px #000;
+}
+.marker.main { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-width: 4px; }
+
+/* Panel */
+.panel {
+  order: 1;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, 3vh, 36px);
+}
+h1 { font-size: 22px; font-weight: 600; line-height: 1.2; }
+header p { max-width: 62ch; }
+
+/* Values step down in size like the rows of an eye chart. */
+.line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; line-height: 1.25; }
+.line output { white-space: nowrap; }
+.line button {
+  flex: none;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.line button:hover { text-decoration-thickness: 3px; }
+#hex {
+  min-width: 0; width: 100%;
+  padding: 0; border: 0; border-radius: 4px;
+  background: none;
+  font-size: 17.5cqi; font-weight: 600; line-height: 1.1;
+  letter-spacing: -.045em;
+}
+#hex[aria-invalid="true"] { text-decoration: line-through; text-decoration-thickness: 4px; }
+.line-rgb output { font-size: 7.6cqi; font-weight: 500; letter-spacing: -.025em; }
+.line-hsl output { font-size: 5.4cqi; letter-spacing: -.01em; }
+.line-oklch output { font-size: max(15px, 3.8cqi); }
+.contrast { margin-top: 12px; font-size: 15px; }
+
+.sliders { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 20px; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--track, none);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--color);
+}
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--color);
+}
+
+fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+fieldset label { cursor: pointer; padding: 4px 0; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { padding-bottom: 3px; border-bottom: 3px solid transparent; }
+fieldset input:checked + span { border-color: var(--ink); }
+fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.swatches { display: flex; margin-top: 10px; height: 64px; border-radius: 32px; overflow: hidden; }
+.swatches button { flex: 1; border: 0; font-weight: 500; }
+.swatches button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.swatches button:focus-visible { outline-color: currentColor; outline-offset: -8px; border-radius: 32px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button {
+  min-height: 46px; padding: 0 15px; font-size: 15px;
+  border: 2px solid var(--ink); border-radius: 23px;
+  background: transparent;
+}
+.actions button:hover, .actions #blink { background: var(--ink); color: var(--paper); }
+.actions #blink:hover { background: transparent; color: var(--ink); }
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .eye { order: 0; position: static; height: auto; container-type: inline-size; }
+  .eye-stage { width: min(100cqw, 62dvh); }
+  .marker.main { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
